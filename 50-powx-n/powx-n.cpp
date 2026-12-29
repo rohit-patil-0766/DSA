@@ -1,21 +1,27 @@
+
 class Solution {
 public:
     double myPow(double x, int n) {
-        long binForm = n;
-        if(n < 0){
-            x = 1 / x;
-            binForm = -binForm;
-        }
-        double ans = 1;
+        double ans = 1.0;
+        long long nn = n;
 
-        while (binForm > 0) {
-            if (binForm % 2 == 1) {
+    //  if 'n' is negative
+        if(nn < 0) nn = -1 * nn;
+
+        while(nn > 0){
+        // nn is odd
+            if(nn % 2){
                 ans = ans * x;
+                nn = nn - 1;
             }
-            x = x * x;
-            binForm = binForm / 2;
+        // nn is even
+            else{
+                x = x * x;
+                nn = nn / 2;
+            }
         }
-
+    //  x^-n
+        if(n < 0) ans = (double)(1.0) / (double)(ans);
         return ans;
     }
 };
